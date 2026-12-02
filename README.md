@@ -1,19 +1,33 @@
-# kafka-go-payments
+# Kafka Go Payments
+Simulacion de flujo de eventos de ordenes de pago utilizando **Golang**, **Apache Kafka (KRaft mode)**, **Docker Compose** y **Kafka UI**.
 
-Projecto basico sobre Kafka con producer y consumer
+## Estructura de proyecto
+```text 
+.
+├── consumer
+│   └── main.go
+├── docker-compose.yml
+├── go.mod
+├── go.sum
+├── main
+├── producer
+│   └── main.go
+└── README.md
+```
+
++----------+     +-------+     +----------+    
+| Producer | --> | Kafka | <-- | Consumer | 
++----------+     +-------+     +----------+    
 
 
-## Kafka
-Docker 
-
-
-## Producer
-Golang
+## Producer (Golang)
+Simula trafico peuso-real
+Libs:
   - context
   - log
-  - segmentio kafka go 
+  - segmentio/kafka-go 
 
 
-## consumer
-Golang
+## consumer (Golang)
+- [] consumir varios eventos
 
