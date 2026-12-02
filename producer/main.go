@@ -35,30 +35,44 @@ func main() {
 	writer := newKafkaWriter(brokerURL,topic)
 	defer writer.Close()
 
-	// Test Event unique
-	order := PaymentOrder{
-		OrderID: "ORD-1",
-		UserID:  "Gabrieluser-100",
-		Amount: 99.50,
-		Status: "COMPLETED",
-		CreatedAt: time.Now(),
-	}
-	
-	// Convert golang struct to byte in json
-	payload, err := json.Marshal(order)
-	if err != nil {
-		log.Fatalf("Error serializando JSON: %v",err)
-	}
+	// mocking users
+	users := []string{"user-100","user-200","user-003"}
+	fmt.Println("Iniciando simulacion de pagos")
 
-	// Sent message to kafka
-	err = writer.WriteMessages(context.Background(), kafka.Message{
-		Key:	[]byte(order.UserID), // Use the UserID as key of particion
-		Value: payload,								// JSON in byte
-	})
+	for i := 1; i <= 9; i++{
 	
-	if err != nil {
-		log.Fatalf("Error sending message to kafka: %v",err)
-	}
+		user := users[i%len(users)]			
+		// Test Event unique
+		order := PaymentOrder{
+			OrderID: fmt.Sprintf("ORD-%d",i),
+			UserID:  user,
+			Amount: float64(i) * 25.0,
+			Status: "COMPLETED",
+			CreatedAt: time.Now(),
+		}
+		
+		// Convert golang struct to byte in json
+		payload, err := json.Marshal(order)
+		if err != nil {
+			log.Fatalf("Error serializando JSON: %v",err)
+		}
 
-	fmt.Println("Message sent success")
+		// Created the context with limit, in this case 5 seg
+		ctx, cancel := context.WithTimeout(context.Background(), 5 * time.Second)
+
+		// Sent message to kafka
+		err = writer.WriteMessages(ctx, kafka.Message{
+			Key:	[]byte(order.UserID), // Use the UserID as key of particion
+			Value: payload,				// JSON in byte
+		})
+		cancel() // free the context
+		
+		if err != nil {
+			log.Fatalf("Error sending message %s: %v", order.OrderID, err)
+		}else {
+			fmt.Printf("[Sent] Order: %s | Client: %s | Amount: $%.2f\n", order.OrderID, order.UserID ,order.Amount)
+		}
+
+		time.Sleep(1 * time.Second)
+	}
 }
