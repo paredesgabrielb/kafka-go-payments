@@ -41,9 +41,9 @@ func main() {
 	for{
 		msg, err := reader.ReadMessage(context.Background())
 		if err != nil {
-			log.Fatalf("Error leyendo: %v", err)
+			log.Fatalf("Error leyendo: %v\n", err)
 		}
-		fmt.Println("Mensaje crudo recibido: %s\n", string(msg.Value))
+		fmt.Printf("Mensaje crudo recibido: %s\n", string(msg.Value))
 	}
 
 }
