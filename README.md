@@ -31,3 +31,24 @@ Libs:
 ## consumer (Golang)
 - [] consumir varios eventos
 
+## Run Local
+### Requisitos
+- GO 1.22+ instalado
+- Docker y Docker compose activos
+
+## Up Kafka y Kafka utilizando
+```bash
+docker  compose up -d 
+
+go mod tidy 
+
+go run ./consumer
+
+go run ./producer
+
+```
+
+## Reset 
+```bash
+docker compose down -d 
+```
