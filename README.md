@@ -13,12 +13,12 @@ Simulacion de flujo de eventos de ordenes de pago utilizando **Golang**, **Apach
 ├── producer
 │   └── main.go
 └── README.md
+
+
++----------+     +-------+     +----------+
+| Producer | --> | Kafka | <-- | Consumer |
++----------+     +-------+     +----------+
 ```
-
-+----------+     +-------+     +----------+    
-| Producer | --> | Kafka | <-- | Consumer | 
-+----------+     +-------+     +----------+    
-
 
 ## Producer (Golang)
 Simula trafico peuso-real
